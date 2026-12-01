@@ -104,7 +104,10 @@ export function PostAuthClient() {
   const needsRedirectCallback = useMemo(() => qs.includes('__clerk'), [qs])
   const fromContinue = searchParams.get('from') === 'continue'
   const userIdRef = useRef(userId)
-  userIdRef.current = userId
+
+  useEffect(() => {
+    userIdRef.current = userId
+  }, [userId])
 
   useEffect(() => {
     if (fromContinue) sessionStorage.removeItem(NAV_PENDING_KEY)
