@@ -51,7 +51,7 @@
   "scripts": {
     "analyze": "ANALYZE=true next build",
     "build": "next build && yarn build:pagefind",
-    "build:pagefind": "pagefind --site .next/server/app --output-path public/_pagefind",
+    "build:pagefind": "pagefind --site .next/server --output-path public/_pagefind",
     "dev": "next dev",
     "oxlint": "oxlint .",
     "jest": "jest",
