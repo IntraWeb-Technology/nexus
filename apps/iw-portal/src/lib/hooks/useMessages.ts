@@ -8,10 +8,12 @@ import { useCallback, useEffect, useState } from 'react'
 export function useMessages(projectId: string | undefined, initial: Message[]) {
   const { getToken } = useAuth()
   const [messages, setMessages] = useState<Message[]>(initial)
+  const [prevInitial, setPrevInitial] = useState<Message[]>(initial)
 
-  useEffect(() => {
+  if (prevInitial !== initial) {
+    setPrevInitial(initial)
     setMessages(initial)
-  }, [initial])
+  }
 
   useEffect(() => {
     if (!projectId) return

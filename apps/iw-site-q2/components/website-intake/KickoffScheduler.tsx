@@ -167,7 +167,9 @@ export default function KickoffScheduler({
   }, [anchorForFetch, timeZone, spanDays, bookingSession, endpoints.slots, flow, onUnavailable]);
 
   useEffect(() => {
-    void loadSlots();
+    // Defer past the synchronous effect body: loadSlots sets loading state before its first await,
+    // and synchronous setState in an effect causes cascading renders.
+    void Promise.resolve().then(() => loadSlots());
   }, [loadSlots]);
 
   const slotsForDay = useMemo(() => {
